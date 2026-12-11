@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل نماذج الذكاء الاصطناعي ومفاتيح API</title>
+    
+    <!-- استيراد خط Cairo العربي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind لدعم خط Cairo والوضع الداكن -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي (Header) -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                    <!-- أيقونة ذكاء اصطناعي SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-l from-brand-600 to-purple-500 dark:from-brand-400 dark:to-purple-400">
+                        بوابة نماذج الذكاء الاصطناعي
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">الدليل السريع للمطورين والوصول المباشر لمفاتيح API</p>
+                </div>
+            </div>
+
+            <!-- زر تبديل الوضع الليلي / النهاري -->
+            <div class="flex items-center gap-3">
+                <span id="modelsCountBadge" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+                    9 مزودين متاحين
+                </span>
+                <button id="themeToggle" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <!-- أيقونة الشمس (تظهر في الوضع الداكن) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- أيقونة القمر (تظهر في الوضع الفاتح) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Main Content) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- مقدمة وشريط البحث والتصفية -->
+        <section class="mb-8 space-y-6">
+            <div class="bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-700 rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-brand-500/10 relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اكتشف أشهر وكلاء ونماذج الذكاء الاصطناعي</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        استعرض مقارنة شاملة لأبرز مزودي نماذج الذكاء الاصطناعي التوليدي، تعرف على خصائص كل نموذج، وانتقل بنقرة واحدة إلى لوحة المطورين الرسمية لاستخراج مفتاح الربط البرمجي (API Key).
+                    </p>
+                </div>
+                <!-- عناصر زخرفية في الخلفية -->
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute left-32 -top-10 w-36 h-36 bg-purple-400/20 rounded-full blur-xl pointer-events-none"></div>
+            </div>
+
+            <!-- أدوات البحث والتصفية -->
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                
+                <!-- حقل البحث الفوري -->
+                <div class="relative flex-grow max-w-xl">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="ابحث باسم الوكيل (مثل OpenAI) أو اسم النموذج (مثل Claude, Gemini, Llama)..." 
+                        class="w-full pr-11 pl-10 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-slate-400 dark:placeholder-slate-500"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="مسح البحث">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- أزرار التصفية حسب نوع الترخيص / الفئة -->
+                <div class="flex flex-wrap items-center gap-2" id="filterButtons">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm">
+                        الكل
+                    </button>
+                    <button data-filter="free-tier" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                        يوفر باقة مجانية
+                    </button>
+                    <button data-filter="open-weights" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                        نماذج مفتوحة المصدر
+                    </button>
+                    <button data-filter="reasoning" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                        نماذج استدلال متقدم
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- حاوية الجدول التفاعلي -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs sm:text-sm uppercase tracking-wider">
+                            <th scope="col" class="py-4 px-5 font-bold w-full md:w-1/4">الوكيل / المزود</th>
+                            <th scope="col" class="py-4 px-5 font-bold w-full md:w-1/2">النماذج المتاحة وأبرز استخداماتها</th>
+                            <th scope="col" class="py-4 px-5 font-bold w-full md:w-1/4 text-center">إجراءات الربط (API)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="providersTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <!-- يتم تعبئة الصفوف ديناميكياً عبر JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- رسالة عدم وجود نتائج عند البحث -->
+            <div id="emptyState" class="hidden py-16 px-4 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">لم يتم العثور على نتائج مطابقة</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">جرب البحث بكلمات مختلفة أو إعادة ضبط فلاتر التصفية.</p>
+                <button id="resetAllBtn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition-colors">
+                    عرض جميع المزودين
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p>تم التصميم لتسهيل وصول المطورين إلى واجهات برمجة الذكاء الاصطناعي الرسمية.</p>
+            <p class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                جميع الروابط تؤدي مباشرة إلى بوابات المطورين الرسمية
+            </p>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق (Toast Notification) عند نسخ الرابط -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2.5 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastMessage">تم نسخ رابط الحصول على المفتاح!</span>
+    </div>
+
+    <!-- المنطق البرمجي والبيانات -->
+    <script>
+        /**
+         * قاعدة بيانات وكلاء الذكاء الاصطناعي والنماذج المتاحة لكل وكيل
+         */
+        const aiProviders = [
+            {
+                id: 'openai',
+                name: 'OpenAI',
+                subtitle: 'الرائدة في نماذج المحادثة والاستدلال',
+                badgeColor: 'from-emerald-500 to-teal-600',
+                initial: 'OA',
+                tags: ['reasoning'],
+                freeTierText: 'مدفوع (رصيد تجريبي محدود)',
+                apiUrl: 'https://platform.openai.com/api-keys',
+                models: [
+                    { name: 'GPT-4o', apiId: 'gpt-4o', desc: 'نموذج متعدد الوسائط سريع وذكي للنصوص والصور والصوت' },
+                    { name: 'o1 / o3-mini', apiId: 'o3-mini', desc: 'نماذج متخصصة في التفكير المنطقي العميق والبرمجة والعلوم' },
+                    { name: 'GPT-4o mini', apiId: 'gpt-4o-mini', desc: 'نموذج اقتصادي فائق السرعة للمهام اليومية والتطبيقات الخفيفة' },
+                    { name: 'DALL·E 3 & Whisper', apiId: 'dall-e-3', desc: 'توليد الصور عالية الدقة وتحويل الصوت إلى نص' }
+                ]
+            },
+            {
+                id: 'google',
+                name: 'Google Gemini',
+                subtitle: 'Google AI Studio • نافذة سياق ضخمة',
+                badgeColor: 'from-blue-500 to-indigo-600',
+                initial: 'G',
+                tags: ['free-tier', 'reasoning'],
+                freeTierText: 'باقة مجانية سخية',
+                apiUrl: 'https://aistudio.google.com/app/apikey',
+                models: [
+                    { name: 'Gemini 2.5 Pro', apiId: 'gemini-2.5-pro', desc: 'الأقوى في التحليل المعقد والبرمجة مع سياق يصل لمليوني رمز' },
+                    { name: 'Gemini 2.5 Flash', apiId: 'gemini-2.5-flash', desc: 'توازن مثالي بين السرعة الفائقة والتكلفة المنخفضة والذكاء' },
+                    { name: 'Gemini 2.0 Flash-Lite', apiId: 'gemini-2.0-flash-lite', desc: 'خفيف وسريع جداً للمعالجة الفورية واسعة النطاق' },
+                    { name: 'Imagen 3', apiId: 'imagen-3.0-generate-002', desc: 'توليد صور واقعية وفنية عالية الجودة' }
+                ]
+            },
+            {
+                id: 'anthropic',
+                name: 'Anthropic',
+                subtitle: 'Claude • الأفضل في البرمجة والكتابة الطبيعية',
+                badgeColor: 'from-amber-600 to-orange-700',
+                initial: 'AN',
+                tags: ['reasoning'],
+                freeTierText: 'مدفوع (رصيد مبدئي عند التفعيل)',
+                apiUrl: 'https://console.anthropic.com/settings/keys',
+                models: [
+                    { name: 'Claude 3.7 Sonnet', apiId: 'claude-3-7-sonnet-latest', desc: 'نموذج هجين يجمع بين الاستجابة السريعة والتفكير العميق للبرمجة' },
+                    { name: 'Claude 3.5 Haiku', apiId: 'claude-3-5-haiku-latest', desc: 'سريع جداً ومناسب لخدمة العملاء وتحليل البيانات الفوري' },
+                    { name: 'Claude 3 Opus', apiId: 'claude-3-opus-latest', desc: 'مخصص للمهام البحثية المعقدة والتحليل الأدبي الدقيق' }
+                ]
+            },
+            {
+                id: 'deepseek',
+                name: 'DeepSeek',
+                subtitle: 'أداء استثنائي بتكلفة منخفضة للغاية',
+                badgeColor: 'from-cyan-500 to-blue-600',
+                initial: 'DS',
+                tags: ['open-weights', 'reasoning'],
+                freeTierText: 'تكلفة منخفضة جداً + أوزان مفتوحة',
+                apiUrl: 'https://platform.deepseek.com/api_keys',
+                models: [
+                    { name: 'DeepSeek-R1', apiId: 'deepseek-reasoner', desc: 'نموذج استدلال مفتوح ينافس أقوى النماذج العالمية في الرياضيات والكود' },
+                    { name: 'DeepSeek-V3', apiId: 'deepseek-chat', desc: 'نموذج لغوي عام فائق الكفاءة ببنية MoE الحديثة' }
+                ]
+            },
+            {
+                id: 'groq',
+                name: 'Groq',
+                subtitle: 'استنتاج فائق السرعة عبر رقائق LPU',
+                badgeColor: 'from-orange-500 to-red-600',
+                initial: 'GQ',
+                tags: ['free-tier', 'open-weights'],
+                freeTierText: 'باقة مجانية للمطورين',
+                apiUrl: 'https://console.groq.com/keys',
+                models: [
+                    { name: 'Llama 3.3 70B', apiId: 'llama-3.3-70b-versatile', desc: 'نموذج ميتا الرائد يعمل بسرعة مئات الرموز في الثانية' },
+                    { name: 'DeepSeek-R1-Distill', apiId: 'deepseek-r1-distill-llama-70b', desc: 'نسخ مقطرة من نموذج DeepSeek للاستدلال السريع' },
+                    { name: 'Mixtral 8x7B / Gemma 2', apiId: 'gemma2-9b-it', desc: 'نماذج مفتوحة متعددة اللغات باستجابة شبه لحظية' },
+                    { name: 'Whisper Large v3', apiId: 'whisper-large-v3', desc: 'تفريغ صوتي فائق السرعة والدقة' }
+                ]
+            },
+            {
+                id: 'mistral',
+                name: 'Mistral AI',
+                subtitle: 'الريادة الأوروبية في النماذج المفتوحة والتجارية',
+                badgeColor: 'from-yellow-500 to-amber-600',
+                initial: 'MI',
+                tags: ['free-tier', 'open-weights'],
+                freeTierText: 'باقة تجريبية مجانية (La Plateforme)',
+                apiUrl: 'https://console.mistral.ai/api-keys/',
+                models: [
+                    { name: 'Mistral Large 2', apiId: 'mistral-large-latest', desc: 'نموذج متقدم يدعم عشرات اللغات والبرمجة واستدعاء الأدوات' },
+                    { name: 'Codestral', apiId: 'codestral-latest', desc: 'نموذج متخصص حصرياً في كتابة وإكمال الأكواد البرمجية' },
+                    { name: 'Mistral Small / Nemo', apiId: 'mistral-small-latest', desc: 'نماذج خفيفة ومفتوحة المصدر مناسبة للعمل المحلي والسحابي' }
+                ]
+            },
+            {
+                id: 'meta-together',
+                name: 'Meta / Together AI',
+                subtitle: 'منصة استضافة نماذج Llama المفتوحة',
+                badgeColor: 'from-indigo-500 to-purple-600',
+                initial: 'MT',
+                tags: ['open-weights', 'free-tier'],
+                freeTierText: 'رصيد مجاني عند التسجيل',
+                apiUrl: 'https://api.together.xyz/settings/api-keys',
+                models: [
+                    { name: 'Llama 3.3 70B Instruct', apiId: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', desc: 'أحدث نماذج Meta المفتوحة للمحادثة واتباع التعليمات' },
+                    { name: 'Llama 3.2 Vision (90B/11B)', apiId: 'meta-llama/Llama-3.2-90B-Vision-Instruct-Turbo', desc: 'نماذج مفتوحة قادرة على فهم الصور وتحليل المستندات' },
+                    { name: 'Qwen 2.5 Coder 32B', apiId: 'Qwen/Qwen2.5-Coder-32B-Instruct', desc: 'أحد أقوى النماذج المفتوحة في هندسة البرمجيات' }
+                ]
+            },
+            {
+                id: 'cohere',
+                name: 'Cohere',
+                subtitle: 'متخصصة في المؤسسات والبحث الدلالي (RAG)',
+                badgeColor: 'from-teal-500 to-emerald-700',
+                initial: 'CO',
+                tags: ['free-tier'],
+                freeTierText: 'مفتاح تجريبي مجاني (Trial Key)',
+                apiUrl: 'https://dashboard.cohere.com/api-keys',
+                models: [
+                    { name: 'Command R+', apiId: 'command-r-plus', desc: 'مصمم خصيصاً لتطبيقات المؤسسات واسترجاع المعلومات (RAG) مع الاستشهاد بالمصادر' },
+                    { name: 'Command R', apiId: 'command-r', desc: 'نموذج متوازن للمهام الإنتاجية وسير العمل الآلي' },
+                    { name: 'Embed v3 & Rerank', apiId: 'embed-multilingual-v3.0', desc: 'أفضل النماذج عالمياً لتحويل النصوص لمتجهات وتحسين نتائج البحث' }
+                ]
+            },
+            {
+                id: 'xai',
+                name: 'xAI (Grok)',
+                subtitle: 'نماذج ذكية متصلة بالمعرفة الفورية',
+                badgeColor: 'from-slate-700 to-slate-900',
+                initial: 'xAI',
+                tags: ['reasoning'],
+                freeTierText: 'مدفوع عبر xAI Console',
+                apiUrl: 'https://console.x.ai/',
+                models: [
+                    { name: 'Grok 3 / Grok 3 Mini', apiId: 'grok-3-beta', desc: 'قدرات متقدمة في الاستدلال، التحليل، وحل المشكلات المعقدة' },
+                    { name: 'Grok 2 Vision', apiId: 'grok-2-vision-1212', desc: 'نموذج متعدد الوسائط لفهم النصوص والصور بدقة عالية' }
+                ]
+            }
+        ];
+
+        // مراجع عناصر واجهة المستخدم (DOM Elements)
+        const tableBody = document.getElementById('providersTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const emptyState = document.getElementById('emptyState');
+        const resetAllBtn = document.getElementById('resetAllBtn');
+        const modelsCountBadge = document.getElementById('modelsCountBadge');
+        const themeToggle = document.getElementById('themeToggle');
+        const toastNotification = document.getElementById('toastNotification');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // حالة التطبيق الحالية
+        let currentSearch = '';
+        let currentFilter = 'all';
+        let toastTimeout;
+
+        /**
+         * دالة مساعدة لنسخ النص إلى الحافظة عبر عنصر مؤقت
+         */
+        function executeCopy(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * دالة نسخ رابط صفحة API إلى الحافظة
+         */
+        function copyToClipboard(text, providerName) {
+            try {
+                executeCopy(text);
+                showToast(`تم نسخ رابط API الخاص بـ ${providerName}`);
+            } catch (err) {
+                showToast('تعذر نسخ الرابط، يرجى استخدام زر الفتح المباشر.');
+            }
+        }
+
+        /**
+         * دالة نسخ الاسم البرمجي للنموذج وتغيير الأيقونة مؤقتاً إلى علامة صح خضراء
+         */
+        function copyModelName(btnElement, apiId) {
+            try {
+                executeCopy(apiId);
+                showToast(`تم نسخ اسم النموذج: ${apiId}`);
+
+                // تغيير الرمز مؤقتاً إلى علامة صح خضراء
+                const copyIcon = btnElement.querySelector('.copy-icon');
+                const checkIcon = btnElement.querySelector('.check-icon');
+
+                if (copyIcon && checkIcon) {
+                    copyIcon.classList.add('hidden');
+                    checkIcon.classList.remove('hidden');
+                    btnElement.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'border-emerald-300', 'dark:border-emerald-700');
+
+                    clearTimeout(btnElement._resetTimeout);
+                    btnElement._resetTimeout = setTimeout(() => {
+                        copyIcon.classList.remove('hidden');
+                        checkIcon.classList.add('hidden');
+                        btnElement.classList.remove('bg-emerald-50', 'dark:bg-emerald-950/60', 'border-emerald-300', 'dark:border-emerald-700');
+                    }, 1800);
+                }
+            } catch (err) {
+                showToast('تعذر نسخ اسم النموذج.');
+            }
+        }
+
+        /**
+         * دالة بناء وعرض صفوف الجدول بناءً على البحث والتصفية
+         */
+        function renderTable() {
+            const query = currentSearch.trim().toLowerCase();
+
+            // تصفية البيانات
+            const filteredProviders = aiProviders.filter(provider => {
+                // التحقق من الفلتر المحدد
+                const matchesFilter = currentFilter === 'all' || provider.tags.includes(currentFilter);
+                if (!matchesFilter) return false;
+
+                // التحقق من نص البحث (في اسم الوكيل، الوصف، أو أسماء وأوصاف النماذج)
+                if (!query) return true;
+
+                const inProvider = provider.name.toLowerCase().includes(query) || 
+                                   provider.subtitle.toLowerCase().includes(query);
+                const inModels = provider.models.some(m => 
+                    m.name.toLowerCase().includes(query) || 
+                    m.apiId.toLowerCase().includes(query) ||
+                    m.desc.toLowerCase().includes(query)
+                );
+
+                return inProvider || inModels;
+            });
+
+            // تحديث عداد النتائج
+            modelsCountBadge.textContent = `${filteredProviders.length} من ${aiProviders.length} مزودين`;
+
+            // إظهار أو إخفاء حالة عدم وجود نتائج
+            if (filteredProviders.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // توليد كود HTML للصفوف
+            tableBody.innerHTML = filteredProviders.map(provider => {
+                // توليد بطاقات النماذج المتاحة لهذا الوكيل مع زر نسخ اسم النموذج
+                const modelsHtml = provider.models.map(model => `
+                    <div class="group/model bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-2.5 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span dir="ltr" class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover/model:text-brand-600 dark:group-hover/model:text-brand-400 transition-colors truncate">
+                                    ${model.name}
+                                </span>
+                            </div>
+                            <button 
+                                type="button"
+                                onclick="copyModelName(this, '${model.apiId}')"
+                                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-900/90 hover:bg-brand-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition-all shrink-0 shadow-2xs active:scale-95"
+                                title="نسخ المعرّف البرمجي: ${model.apiId}"
+                                aria-label="نسخ اسم النموذج ${model.apiId}"
+                            >
+                                <span dir="ltr" class="text-[10px] font-mono hidden sm:inline max-w-[115px] truncate">${model.apiId}</span>
+                                <!-- أيقونة النسخ الافتراضية -->
+                                <svg class="copy-icon w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <!-- أيقونة الصح الخضراء بعد النسخ -->
+                                <svg class="check-icon w-3.5 h-3.5 text-emerald-500 hidden shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                            ${model.desc}
+                        </p>
+                    </div>
+                `).join('');
+
+                return `
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors flex flex-col md:table-row">
+                        <!-- العمود الأول: اسم الوكيل -->
+                        <td class="py-5 px-5 align-top">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${provider.badgeColor} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-md">
+                                    ${provider.initial}
+                                </div>
+                                <div>
+                                    <h3 dir="ltr" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white text-right">
+                                        ${provider.name}
+                                    </h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                                        ${provider.subtitle}
+                                    </p>
+                                    <div class="mt-2.5 inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        ${provider.freeTierText}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- العمود الثاني: النماذج المتاحة -->
+                        <td class="py-3 md:py-5 px-5 align-top">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${modelsHtml}
+                            </div>
+                        </td>
+
+                        <!-- العمود الثالث: زر الحصول على المفتاح -->
+                        <td class="py-4 md:py-5 px-5 align-middle">
+                            <div class="flex flex-row md:flex-col items-center justify-center gap-2">
+                                <a 
+                                    href="${provider.apiUrl}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    class="w-full sm:w-auto md:w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm shadow-brand-600/20 transition-all"
+                                >
+                                    <!-- أيقونة المفتاح -->
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                                    </svg>
+                                    <span>الحصول على المفتاح</span>
+                                    <!-- أيقونة فتح في نافذة جديدة -->
+                                    <svg class="w-3.5 h-3.5 opacity-80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                </a>
+
+                                <button 
+                                    type="button"
+                                    onclick="copyToClipboard('${provider.apiUrl}', '${provider.name}')"
+                                    class="w-auto md:w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
+                                    title="نسخ رابط صفحة المفاتيح"
+                                >
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>نسخ الرابط</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // مستمع حدث الكتابة في شريط البحث
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            if (currentSearch.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderTable();
+        });
+
+        // زر مسح البحث
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            searchInput.focus();
+            renderTable();
+        });
+
+        // مستمعات أزرار التصفية
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // تحديث المظهر النشط للأزرار
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+                btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderTable();
+            });
+        });
+
+        // زر إعادة الضبط عند عدم وجود نتائج
+        resetAllBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            filterBtns[0].click(); // تفعيل زر "الكل"
+        });
+
+        // تبديل الوضع الليلي والنهاري
+        themeToggle.addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // استعادة تفضيل المظهر المحفوظ عند تحميل الصفحة
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // التشغيل الأولي لعرض الجدول
+        renderTable();
+    </script>
+</body>
+</html>
