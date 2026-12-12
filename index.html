@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامج الملاحظات واستخراج قائمة النقاط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --primary: #1f6f5b;
+      --primary-hover: #175646;
+      --primary-soft: #e6f2ef;
+      --accent: #2b4c7e;
+      --accent-hover: #1f3961;
+      --text-main: #1b242c;
+      --text-muted: #52606d;
+      --border: #dce3ea;
+      --shadow: 0 12px 32px rgba(16, 24, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    /* قسم الهيرو */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .features-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: #f9fbfc;
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .hero-image-wrap {
+      background: #eef3f6;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    /* أزرار الإجراءات تحت الهيرو */
+    .actions-section {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(31, 111, 91, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #fbfdfc;
+    }
+
+    .btn-api {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(43, 76, 126, 0.2);
+    }
+
+    .btn-api:hover {
+      background: var(--accent-hover);
+    }
+
+    /* التذييل وأزرار التواصل في الأسفل */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #ffffff;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-facebook {
+      background: #1877f2;
+    }
+
+    .btn-whatsapp {
+      background: #1ebe5d;
+    }
+
+    .copyright {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+
+      .hero-image-wrap {
+        order: -1;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- قسم الهيرو -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">أداة مكتبية مساعدة للأساتذة</span>
+        <h1 class="hero-title">برنامج الملاحظات واستخراج قائمة النقاط</h1>
+        <p class="hero-subtitle">
+          اختصر وقت وجهد رصد النقاط وكتابة التقديرات في ملفات Excel الوزارية بواجهة عربية بسيطة وسريعة.
+        </p>
+
+        <h2 class="features-title">ماذا يمكنك أن تفعل بالبرنامج؟</h2>
+        <ul class="features-list">
+          <li>
+            <span class="check-icon">✓</span>
+            <span>إدراج الملاحظات تلقائياً في تقرير النتائج وفق النقاط.</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span>تعبئة ملف النقاط الوزاري مباشرة انطلاقاً من ملف Excel آخر.</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span>استخراج وتعبئة النقاط من جدول مصور للنقاط بدقة وسهولة.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img
+          src="https://lh3.googleusercontent.com/d/1j31n1_YYJ17j1Tuiv-XZUugrbaiqH76X"
+          onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1j31n1_YYJ17j1Tuiv-XZUugrbaiqH76X&sz=w1200';"
+          alt="واجهة برنامج الملاحظات واستخراج قائمة النقاط"
+        />
+      </div>
+    </section>
+
+    <!-- أزرار التحميل والبريد الإلكتروني وصفحة مفاتيح API تحت الهيرو -->
+    <section class="actions-section" aria-label="روابط التحميل والتواصل والأدوات">
+      <!-- استبدل #DOWNLOAD_LINK برابط تحميل البرنامج المباشر -->
+      <a href="#DOWNLOAD_LINK" class="btn btn-primary" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>تحميل البرنامج</span>
+      </a>
+
+      <a href="https://abo-zeyd.github.io/code_artifact_Page/" target="_blank" rel="noopener noreferrer" class="btn btn-api">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <span>مفاتيح API ووكلاء الذكاء الاصطناعي</span>
+      </a>
+
+      <a href="mailto:azzedd.aoui@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%AD%D9%88%D9%84%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA" class="btn btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>مراسلة عبر البريد الإلكتروني</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- الأسفل: فيسبوك وواتساب -->
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://www.facebook.com/AzzeddineAhmadAouissi" target="_blank" rel="noopener noreferrer" class="social-btn btn-facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+        </svg>
+        <span>فيسبوك</span>
+      </a>
+
+      <a href="https://wa.me/213664153813" target="_blank" rel="noopener noreferrer" class="social-btn btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+        </svg>
+        <span>واتساب</span>
+      </a>
+    </div>
+    <p class="copyright">جميع الحقوق محفوظة &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
