@@ -244,6 +244,7 @@
     }
 
     .thumbnail-image {
+      display: block;
       position: relative;
       aspect-ratio: 16 / 9;
       overflow: hidden;
@@ -280,6 +281,7 @@
     }
 
     .thumbnail-copy {
+      display: block;
       min-height: 104px;
       padding: 12px 14px 14px;
     }
@@ -408,7 +410,7 @@
       </div>
       <div class="video-details" aria-live="polite">
         <div class="active-episode">
-          <p class="episode-number" id="episodeNumber">الحلقة 1 من 4</p>
+          <p class="episode-number" id="episodeNumber">الجزء 1 من 4</p>
           <h2 class="video-title" id="videoTitle">شرح شامل موجز لبرنامج الملاحظات واستخراج قائمة النقاط</h2>
         </div>
         <nav class="slider-controls" aria-label="التنقل بين الشروحات">
@@ -420,7 +422,7 @@
 
     <section aria-labelledby="episodesHeading">
       <div class="section-heading">
-        <h2 id="episodesHeading">جميع الحلقات</h2>
+        <h2 id="episodesHeading">جميع الأجزاء</h2>
         <p>اختر حلقة لبدء المشاهدة</p>
       </div>
       <div class="thumbnails" id="thumbnails"></div>
@@ -460,7 +462,7 @@
       button.type = "button";
       button.className = "thumbnail";
       button.setAttribute("aria-pressed", index === activeIndex ? "true" : "false");
-      button.setAttribute("aria-label", `تشغيل الحلقة ${index + 1}: ${video.title}`);
+      button.setAttribute("aria-label", `تشغيل الجزء ${index + 1}: ${video.title}`);
       button.innerHTML = `
         <span class="thumbnail-image">
           <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg" alt="" loading="lazy">
@@ -469,7 +471,7 @@
           </span>
         </span>
         <span class="thumbnail-copy">
-          <span class="thumbnail-episode">الحلقة ${index + 1}</span>
+          <span class="thumbnail-episode">الجزء ${index + 1}</span>
           <span class="thumbnail-title"></span>
         </span>`;
       button.querySelector(".thumbnail-title").textContent = video.title;
@@ -485,7 +487,7 @@
       window.clearTimeout(switchTimer);
       player.classList.add("is-switching");
       videoTitle.textContent = video.title;
-      episodeNumber.textContent = `الحلقة ${activeIndex + 1} من ${videos.length}`;
+      episodeNumber.textContent = `الجزء ${activeIndex + 1} من ${videos.length}`;
 
       thumbnails.querySelectorAll(".thumbnail").forEach((button, buttonIndex) => {
         button.setAttribute("aria-pressed", buttonIndex === activeIndex ? "true" : "false");
