@@ -381,20 +381,10 @@
     const downloadBtn = document.querySelector('a.btn-primary');
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
-        let currentCount = parseInt(localStorage.getItem('notes_download_count') || '0', 10);
-        currentCount++;
-        localStorage.setItem('notes_download_count', currentCount);
+        const storedCount = Number.parseInt(localStorage.getItem('notes_download_count') || '0', 10);
+        const currentCount = Number.isSafeInteger(storedCount) && storedCount >= 0 ? storedCount : 0;
+        localStorage.setItem('notes_download_count', String(currentCount + 1));
         localStorage.setItem('notes_last_download', new Date().toISOString());
-
-        // محاولة تحديث ملف downloads.json محلياً إن أمكن (أو تخزينه في localStorage للعرض في صفحة admin)
-        fetch('./downloads.json')
-          .then(res => res.json())
-          .then(data => {
-            data.downloads = (data.downloads || 0) + 1;
-            data.last_download = new Date().toISOString();
-            // ملاحظة: الحفظ المباشر لملف JSON في بيئة Static (مثل GitHub Pages / Static Hosting) يتطلب إما Backend أو استخدام localStorage كبديل موثوق.
-          })
-          .catch(() => {});
       });
     }
   </script>
