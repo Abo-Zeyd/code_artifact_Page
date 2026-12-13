@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081C1E" />
+  <title>شرح البرنامج - برنامج الملاحظات واستخراج قائمة النقاط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #081C1E;
+      --surface: #102E30;
+      --surface-alt: #163B3D;
+      --primary: #138A63;
+      --primary-hover: #19A979;
+      --accent: #E5B547;
+      --text-main: #F8FAFC;
+      --text-muted: #9BB5B2;
+      --border: #1F4E50;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: "Cairo", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 46, 48, 0.88);
+    }
+
+    .topbar-inner {
+      width: min(1120px, 100%);
+      min-height: 76px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .back-link:focus-visible,
+    button:focus-visible,
+    .thumbnail:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    main {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+    }
+
+    .page-heading {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 5px;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .video-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 1;
+      transition: opacity 180ms ease;
+    }
+
+    .player.is-switching iframe {
+      opacity: 0.35;
+    }
+
+    .video-details {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+    }
+
+    .active-episode {
+      min-width: 0;
+    }
+
+    .episode-number {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .video-title {
+      margin-top: 3px;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .slider-controls {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 10px;
+    }
+
+    .slider-controls button {
+      min-width: 100px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .slider-controls button:hover {
+      border-color: var(--primary-hover);
+      background: #17413c;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .thumbnail {
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text-main);
+      text-align: right;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .thumbnail:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-hover);
+    }
+
+    .thumbnail[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(19, 169, 121, 0.75);
+    }
+
+    .thumbnail-image {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .thumbnail-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play-indicator {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(8, 28, 30, 0.12);
+      color: white;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .play-indicator svg {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .thumbnail:hover .play-indicator,
+    .thumbnail[aria-pressed="true"] .play-indicator {
+      opacity: 1;
+    }
+
+    .thumbnail-copy {
+      min-height: 104px;
+      padding: 12px 14px 14px;
+    }
+
+    .thumbnail-episode {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .thumbnail-title {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 32px 18px 48px;
+      }
+
+      .thumbnails {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .video-details {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .slider-controls {
+        width: 100%;
+      }
+
+      .slider-controls button {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topbar-inner {
+        min-height: 68px;
+        padding: 0 16px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+      }
+
+      .back-link {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      main {
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      .thumbnails {
+        grid-template-columns: 1fr;
+      }
+
+      .thumbnail {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        align-items: stretch;
+      }
+
+      .thumbnail-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+        padding: 10px 12px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">شرح البرنامج</a>
+      <a class="back-link" href="./index.html">
+        <span aria-hidden="true">→</span>
+        العودة إلى الرئيسية
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-heading">
+      <p class="eyebrow">دليل الاستخدام</p>
+      <h1>شروحات برنامج الملاحظات</h1>
+    </header>
+
+    <section class="video-card" aria-label="مشغل شروحات البرنامج">
+      <div class="player" id="player">
+        <iframe
+          id="videoFrame"
+          src="https://www.youtube.com/embed/8ar3mYHI__E?rel=0"
+          title="شرح شامل موجز لبرنامج الملاحظات واستخراج قائمة النقاط"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-details" aria-live="polite">
+        <div class="active-episode">
+          <p class="episode-number" id="episodeNumber">الحلقة 1 من 4</p>
+          <h2 class="video-title" id="videoTitle">شرح شامل موجز لبرنامج الملاحظات واستخراج قائمة النقاط</h2>
+        </div>
+        <nav class="slider-controls" aria-label="التنقل بين الشروحات">
+          <button type="button" id="previousButton">السابق</button>
+          <button type="button" id="nextButton">التالي</button>
+        </nav>
+      </div>
+    </section>
+
+    <section aria-labelledby="episodesHeading">
+      <div class="section-heading">
+        <h2 id="episodesHeading">جميع الحلقات</h2>
+        <p>اختر حلقة لبدء المشاهدة</p>
+      </div>
+      <div class="thumbnails" id="thumbnails"></div>
+    </section>
+  </main>
+
+  <script>
+    const videos = [
+      {
+        title: "شرح شامل موجز لبرنامج الملاحظات واستخراج قائمة النقاط",
+        id: "8ar3mYHI__E"
+      },
+      {
+        title: "إدراج الملاحظات",
+        id: "omfLc9AIO2k"
+      },
+      {
+        title: "إدراج النقاط من الملف",
+        id: "Fk51nze2yyQ"
+      },
+      {
+        title: "إدراج النقاط من صورة وإعداد وكيل الذكاء الاصطناعي",
+        id: "AoKgUpGYbmI"
+      }
+    ];
+
+    const player = document.getElementById("player");
+    const videoFrame = document.getElementById("videoFrame");
+    const videoTitle = document.getElementById("videoTitle");
+    const episodeNumber = document.getElementById("episodeNumber");
+    const thumbnails = document.getElementById("thumbnails");
+    let activeIndex = 0;
+    let switchTimer;
+
+    videos.forEach((video, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "thumbnail";
+      button.setAttribute("aria-pressed", index === activeIndex ? "true" : "false");
+      button.setAttribute("aria-label", `تشغيل الحلقة ${index + 1}: ${video.title}`);
+      button.innerHTML = `
+        <span class="thumbnail-image">
+          <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg" alt="" loading="lazy">
+          <span class="play-indicator" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="currentColor"><path d="M18 12v24l20-12z"></path></svg>
+          </span>
+        </span>
+        <span class="thumbnail-copy">
+          <span class="thumbnail-episode">الحلقة ${index + 1}</span>
+          <span class="thumbnail-title"></span>
+        </span>`;
+      button.querySelector(".thumbnail-title").textContent = video.title;
+      button.addEventListener("click", () => selectVideo(index));
+      thumbnails.appendChild(button);
+    });
+
+    function selectVideo(index) {
+      if (index === activeIndex) return;
+
+      activeIndex = index;
+      const video = videos[activeIndex];
+      window.clearTimeout(switchTimer);
+      player.classList.add("is-switching");
+      videoTitle.textContent = video.title;
+      episodeNumber.textContent = `الحلقة ${activeIndex + 1} من ${videos.length}`;
+
+      thumbnails.querySelectorAll(".thumbnail").forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", buttonIndex === activeIndex ? "true" : "false");
+      });
+
+      switchTimer = window.setTimeout(() => {
+        videoFrame.src = `https://www.youtube.com/embed/${video.id}?rel=0`;
+        videoFrame.title = video.title;
+        requestAnimationFrame(() => player.classList.remove("is-switching"));
+      }, 120);
+    }
+
+    document.getElementById("previousButton").addEventListener("click", () => {
+      selectVideo((activeIndex - 1 + videos.length) % videos.length);
+    });
+
+    document.getElementById("nextButton").addEventListener("click", () => {
+      selectVideo((activeIndex + 1) % videos.length);
+    });
+  </script>
+</body>
+</html>

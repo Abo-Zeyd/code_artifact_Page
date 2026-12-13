@@ -13,6 +13,41 @@
     <!-- استيراد مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <style>
+        :root {
+            --bg: #081C1E;
+            --surface: #102E30;
+            --surface-alt: #163B3D;
+            --primary: #138A63;
+            --primary-hover: #19A979;
+            --primary-soft: #0e3d30;
+            --accent: #E5B547;
+            --accent-hover: #F2C96B;
+            --text-main: #F8FAFC;
+            --text-muted: #9BB5B2;
+            --border: #1F4E50;
+            --shadow: 0 12px 32px rgba(8, 28, 30, 0.45);
+        }
+        html:not(.dark) {
+            --bg: #f2f7f7;
+            --surface: #ffffff;
+            --surface-alt: #e6f0f0;
+            --primary: #138A63;
+            --primary-hover: #0f6e50;
+            --primary-soft: #d2f0e6;
+            --accent: #c49629;
+            --accent-hover: #a67c1d;
+            --text-main: #0a1f21;
+            --text-muted: #4a6b68;
+            --border: #cbdad9;
+            --shadow: 0 12px 32px rgba(8, 28, 30, 0.08);
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
     <!-- إعدادات Tailwind لدعم خط Cairo والوضع الداكن -->
     <script>
         tailwind.config = {
@@ -24,12 +59,16 @@
                     },
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
+                            50: '#e6f0f0',
+                            100: '#d2f0e6',
+                            500: '#138A63',
+                            600: '#138A63',
+                            700: '#0f6e50',
+                            900: '#083325',
+                        },
+                        gold: {
+                            500: '#E5B547',
+                            600: '#c49629',
                         }
                     }
                 }

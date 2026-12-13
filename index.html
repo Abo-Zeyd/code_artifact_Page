@@ -37,33 +37,33 @@
   </script>
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #111c2e;
-      --surface-alt: #172437;
-      --primary: #2fa98d;
-      --primary-hover: #25866f;
-      --primary-soft: #173b36;
-      --accent: #426aa8;
-      --accent-hover: #345586;
-      --text-main: #edf2f7;
-      --text-muted: #a8b5c5;
-      --border: #29394e;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --bg: #081C1E;
+      --surface: #102E30;
+      --surface-alt: #163B3D;
+      --primary: #138A63;
+      --primary-hover: #19A979;
+      --primary-soft: #0e3d30;
+      --accent: #E5B547;
+      --accent-hover: #F2C96B;
+      --text-main: #F8FAFC;
+      --text-muted: #9BB5B2;
+      --border: #1F4E50;
+      --shadow: 0 12px 32px rgba(8, 28, 30, 0.45);
     }
 
     html:not(.dark) {
-      --bg: #f6f8fa;
+      --bg: #f2f7f7;
       --surface: #ffffff;
-      --surface-alt: #f9fbfc;
-      --primary: #1f6f5b;
-      --primary-hover: #175646;
-      --primary-soft: #e6f2ef;
-      --accent: #2b4c7e;
-      --accent-hover: #1f3961;
-      --text-main: #1b242c;
-      --text-muted: #52606d;
-      --border: #dce3ea;
-      --shadow: 0 12px 32px rgba(16, 24, 40, 0.08);
+      --surface-alt: #e6f0f0;
+      --primary: #138A63;
+      --primary-hover: #0f6e50;
+      --primary-soft: #d2f0e6;
+      --accent: #c49629;
+      --accent-hover: #a67c1d;
+      --text-main: #0a1f21;
+      --text-muted: #4a6b68;
+      --border: #cbdad9;
+      --shadow: 0 12px 32px rgba(8, 28, 30, 0.08);
     }
 
     * {
@@ -96,85 +96,22 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 2.5rem;
+      padding: 1.25rem;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero-title {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.3;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .features-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      color: var(--text-main);
-    }
-
-    .features-list {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .features-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .check-icon {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #ffffff;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      margin-top: 2px;
+      gap: 1.5rem;
     }
 
     .hero-image-wrap {
+      width: 100%;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.65rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 0.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
     }
 
     .hero-image-wrap img {
@@ -188,10 +125,16 @@
     /* أزرار الإجراءات تحت الهيرو */
     .actions-section {
       margin-top: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .actions-section .btn-full {
+      grid-column: span 2;
     }
 
     .btn {
@@ -223,16 +166,16 @@
       background: var(--primary-hover);
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1.5px solid var(--border);
+    .btn-explain {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(19, 138, 99, 0.28);
+      border: none;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--surface-alt);
+    .btn-explain:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 10px 24px rgba(19, 138, 99, 0.38);
     }
 
     .btn-api {
@@ -361,34 +304,9 @@
   <main class="container">
     <!-- قسم الهيرو -->
     <section class="hero">
-      <div class="hero-content">
-        <span class="badge">أداة مكتبية مساعدة للأساتذة</span>
-        <h1 class="hero-title">برنامج الملاحظات واستخراج قائمة النقاط</h1>
-        <p class="hero-subtitle">
-          اختصر وقت وجهد رصد النقاط وكتابة التقديرات في ملفات Excel الوزارية بواجهة عربية بسيطة وسريعة.
-        </p>
-
-        <h2 class="features-title">ماذا يمكنك أن تفعل بالبرنامج؟</h2>
-        <ul class="features-list">
-          <li>
-            <span class="check-icon">✓</span>
-            <span>إدراج الملاحظات تلقائياً في تقرير النتائج وفق النقاط.</span>
-          </li>
-          <li>
-            <span class="check-icon">✓</span>
-            <span>تعبئة ملف النقاط الوزاري مباشرة انطلاقاً من ملف Excel آخر.</span>
-          </li>
-          <li>
-            <span class="check-icon">✓</span>
-            <span>استخراج وتعبئة النقاط من جدول مصور للنقاط بدقة وسهولة.</span>
-          </li>
-        </ul>
-      </div>
-
       <div class="hero-image-wrap">
         <img
-          src="https://lh3.googleusercontent.com/d/1j31n1_YYJ17j1Tuiv-XZUugrbaiqH76X"
-          onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1j31n1_YYJ17j1Tuiv-XZUugrbaiqH76X&sz=w1200';"
+          src="./asset/images/Gemini_Generated_Image_8go0sp8go0sp8go0.jpeg"
           alt="واجهة برنامج الملاحظات واستخراج قائمة النقاط"
         />
       </div>
@@ -397,7 +315,7 @@
     <!-- أزرار التحميل وصفحة مفاتيح API تحت الهيرو -->
     <section class="actions-section" aria-label="روابط التحميل والأدوات">
       <!-- استبدل #DOWNLOAD_LINK برابط تحميل البرنامج المباشر -->
-      <a href="#DOWNLOAD_LINK" class="btn btn-primary" download>
+      <a href="https://www.mediafire.com/file/oeqcbbyvx0wlvjd/notes_app.zip/file" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -411,6 +329,15 @@
           <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
         </svg>
         <span>مفاتيح API ووكلاء الذكاء الاصطناعي</span>
+      </a>
+
+      <a href="./tutorials.html" class="btn btn-explain btn-full" aria-label="شرح البرنامج">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>شرح البرنامج</span>
       </a>
 
     </section>
@@ -436,7 +363,10 @@
     <p class="email-contact" dir="ltr">
       <a href="mailto:azzedd.aoui@gmail.com">azzedd.aoui@gmail.com</a>
     </p>
-    <p class="copyright">جميع الحقوق محفوظة &copy; 2026</p>
+    <p class="copyright">
+      جميع الحقوق محفوظة &copy; 2026
+      <a href="./admin.html" style="opacity: 0.3; margin-right: 8px; text-decoration: none; color: inherit;" title="لوحة التحكم">⚙️</a>
+    </p>
   </footer>
 
   <script>
@@ -446,6 +376,27 @@
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
+
+    // عداد التحميلات
+    const downloadBtn = document.querySelector('a.btn-primary');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        let currentCount = parseInt(localStorage.getItem('notes_download_count') || '0', 10);
+        currentCount++;
+        localStorage.setItem('notes_download_count', currentCount);
+        localStorage.setItem('notes_last_download', new Date().toISOString());
+
+        // محاولة تحديث ملف downloads.json محلياً إن أمكن (أو تخزينه في localStorage للعرض في صفحة admin)
+        fetch('./downloads.json')
+          .then(res => res.json())
+          .then(data => {
+            data.downloads = (data.downloads || 0) + 1;
+            data.last_download = new Date().toISOString();
+            // ملاحظة: الحفظ المباشر لملف JSON في بيئة Static (مثل GitHub Pages / Static Hosting) يتطلب إما Backend أو استخدام localStorage كبديل موثوق.
+          })
+          .catch(() => {});
+      });
+    }
   </script>
 
 </body>
